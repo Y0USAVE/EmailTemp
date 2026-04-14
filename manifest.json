@@ -1,0 +1,22 @@
+{
+  "name": "Master Group Template Hub",
+  "short_name": "Template Hub",
+  "description": "An offline-ready Email Template Hub for Master Group.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#004b79",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

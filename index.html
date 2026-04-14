@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Group | Template Hub</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Material Symbols for minimalistic icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    
+    <!-- PWA Manifest & App Icons -->
+    <link rel="apple-touch-icon" href="./assets/icon-192.png">
+    <link rel="icon" href="./assets/logo.png" type="image/png">
+    <link rel="manifest" href="manifest.json">
+    <!-- Theme Color for Browser GUI -->
+    <meta name="theme-color" content="#004b79">
+</head>
+<body>
+    
+    <div id="app-root">
+        <!-- Header will be globally persistent for now, or rendered by views -->
+        <header id="main-header" class="main-header">
+            <div class="header-left">
+                <a href="#/" class="brand-logo">
+                    <img src="./assets/logo.png" alt="Master Group" class="premium-logo">
+                </a>
+            </div>
+            <div class="header-right header-actions">
+                <button onclick="window.toggleTheme(); document.getElementById('theme-icon').innerText = window.currentTheme === 'dark' ? 'light_mode' : 'dark_mode';" class="btn-icon header-util-btn" title="Toggle Theme">
+                    <span id="theme-icon" class="material-symbols-outlined">dark_mode</span>
+                </button>
+                <button id="admin-login-btn" class="btn-header-login">
+                    <span class="material-symbols-outlined icon-small">admin_panel_settings</span> <span id="admin-access-text">Admin Access</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main content injected here by Router -->
+        <main id="router-view" class="container"></main>
+
+    </div>
+
+    <div id="preview-modal" class="custom-modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Template Preview</h3>
+                <div class="modal-actions">
+                    <button id="copy-modal-btn" class="btn-primary btn-with-icon"><span class="material-symbols-outlined icon-small">content_copy</span> <span id="copy-modal-text">Copy HTML</span></button>
+                    <button id="close-modal-btn" class="btn-danger btn-with-icon"><span class="material-symbols-outlined icon-small">close</span> <span id="close-modal-text">Close</span></button>
+                </div>
+            </div>
+            <div class="iframe-container">
+                <iframe id="preview-iframe" srcdoc="" frameborder="0" title="Template Preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- JS Architecture -->
+    <script src="js/services/templateService.js"></script>
+    <script src="js/components/Toast.js"></script>
+    <script src="js/components/TemplateCard.js"></script>
+    <script src="js/views/PublicView.js"></script>
+    <script src="js/views/AdminView.js"></script>
+    <script src="js/core/router.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registered successfully with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.error('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+
+    <script>
+        // Setup initial theme icon
+        window.currentTheme = localStorage.getItem('mg_theme') || 'light';
+        if (window.currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        window.toggleTheme = function() {
+            window.currentTheme = window.currentTheme === 'light' ? 'dark' : 'light';
+            localStorage.setItem('mg_theme', window.currentTheme);
+            if (window.currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        };
+        const themeIcon = document.getElementById('theme-icon');
+        if (themeIcon) {
+            themeIcon.innerText = window.currentTheme === 'dark' ? 'light_mode' : 'dark_mode';
+        }
+    </script>
+</body>
+</html>
